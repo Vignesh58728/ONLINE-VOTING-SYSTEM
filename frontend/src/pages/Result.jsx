@@ -24,13 +24,13 @@ const Result = () => {
    };
 
    return (
-      <div className="container" style={{ paddingTop: '100px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div className="container" style={{ minHeight: '100vh', paddingTop: '100px', display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#ffffff', maxWidth: '100%' }}>
          <h1 className="hero-gradient-text" style={{ marginBottom: '2rem' }}>Live Election Results</h1>
 
          {loading ? (
             <p>Loading Results...</p>
          ) : (
-            <div className="glass" style={{ padding: '2rem', width: '100%', maxWidth: '600px' }}>
+            <div className="glass" style={{ padding: '2rem', width: '100%', maxWidth: '600px', backgroundColor: '#f8fafc', borderColor: '#e2e8f0', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
                {Object.keys(results).length === 0 ? (
                   <p style={{ textAlign: 'center' }}>No votes cast yet.</p>
                ) : (

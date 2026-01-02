@@ -18,5 +18,10 @@
     "aadhaar": "222233334444",
     "candidate": "Candidate A",
     "time": "2026-01-02T14:21:51.304Z"
+  },
+  {
+    "aadhaar": "517255690498",
+    "candidate": "Candidate B",
+    "time": "2026-01-02T16:04:42.611Z"
   }
 ]

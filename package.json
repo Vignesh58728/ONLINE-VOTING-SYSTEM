@@ -1,0 +1,10 @@
+{
+   "name": "evoting-system",
+   "version": "1.0.0",
+   "description": "Secure Online Voting System",
+   "scripts": {
+      "dev": "npx concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+      "backend": "npm run dev --prefix backend",
+      "frontend": "npm run dev --prefix frontend"
+   }
+}

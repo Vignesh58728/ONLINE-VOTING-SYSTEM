@@ -45,7 +45,7 @@ const Dashboard = () => {
    };
 
    return (
-      <div className="container" style={{ paddingTop: '100px', paddingBottom: '2rem' }}>
+      <div className="container" style={{ minHeight: '100vh', paddingTop: '100px', paddingBottom: '2rem', background: '#ffffff', maxWidth: '100%' }}>
          <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>
             <span className="hero-gradient-text">Active Elections (Live)</span>
          </h1>

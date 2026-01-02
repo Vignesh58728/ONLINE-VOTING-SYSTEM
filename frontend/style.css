@@ -2,10 +2,10 @@
 :root {
    --primary-color: #6366f1;
    --secondary-color: #a855f7;
-   --bg-dark: #0f172a;
-   --card-bg: rgba(30, 41, 59, 0.7);
-   --text-primary: #f8fafc;
-   --text-secondary: #94a3b8;
+   --bg-dark: #ffffff;
+   --card-bg: rgba(255, 255, 255, 0.9);
+   --text-primary: #1e293b;
+   --text-secondary: #64748b;
    --success: #22c55e;
    --error: #ef4444;
    --accent: #38bdf8;
@@ -19,7 +19,7 @@
 }
 
 body {
-   background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+   background: radial-gradient(circle at top right, #f8fafc, #ffffff);
    min-height: 100vh;
    display: flex;
    justify-content: center;
@@ -33,10 +33,10 @@ body {
    background: var(--card-bg);
    backdrop-filter: blur(12px);
    -webkit-backdrop-filter: blur(12px);
-   border: 1px solid rgba(255, 255, 255, 0.1);
+   border: 1px solid rgba(0, 0, 0, 0.05);
    padding: 2.5rem;
    border-radius: 24px;
-   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
    width: 100%;
    max-width: 450px;
    text-align: center;
@@ -75,10 +75,10 @@ p {
 input[type="text"] {
    width: 100%;
    padding: 12px 16px;
-   background: rgba(15, 23, 42, 0.5);
-   border: 1px solid rgba(255, 255, 255, 0.1);
+   background: rgba(255, 255, 255, 1);
+   border: 1px solid rgba(0, 0, 0, 0.1);
    border-radius: 12px;
-   color: white;
+   color: var(--text-primary);
    font-size: 1rem;
    margin-bottom: 1.5rem;
    transition: all 0.3s ease;
