@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Aadhaar Verification</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <h2>Aadhaar Verification</h2>
+    <p>Please enter your 12-digit Aadhaar number to begin the secure voting process.</p>
+
+    <input type="text" id="aadhaar" placeholder="9999 8888 7777" maxlength="12">
+    <button class="btn" onclick="verifyAadhaar()">Verify Aadhaar</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    function verifyAadhaar() {
+      const aadhaar = document.getElementById("aadhaar").value;
+      const msg = document.getElementById("msg");
+
+      if (aadhaar.length !== 12) {
+        msg.innerText = "Please enter a valid 12-digit Aadhaar";
+        msg.className = "error";
+        return;
+      }
+
+      fetch("http://localhost:5000/verify-aadhaar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aadhaar })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.message === "Aadhaar verified") {
+            localStorage.setItem("aadhaar", aadhaar);
+            window.location.href = "otp.html";
+          } else {
+            msg.innerText = data.message;
+            msg.className = "error";
+          }
+        });
+    }
+  </script>
+</body>
+
+</html>

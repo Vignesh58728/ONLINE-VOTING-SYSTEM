@@ -1,0 +1,38 @@
+[
+  {
+    "aadhaar": "999988887777",
+    "name": "API Test User",
+    "phone": "9876543210",
+    "hasVoted": true
+  },
+  {
+    "aadhaar": "123412341234",
+    "name": "Vignesh",
+    "phone": "9876543210",
+    "hasVoted": true
+  },
+  {
+    "aadhaar": "111122223333",
+    "name": "New Tester 1",
+    "phone": "9876543210",
+    "hasVoted": true
+  },
+  {
+    "aadhaar": "222233334444",
+    "name": "New Tester 2",
+    "phone": "9876543210",
+    "hasVoted": true
+  },
+  {
+    "aadhaar": "333344445555",
+    "name": "New Tester 3",
+    "phone": "9360826971",
+    "hasVoted": false
+  },
+  {
+    "aadhaar": "517255690498",
+    "name": "Trial Voter",
+    "phone": "9360826971",
+    "hasVoted": false
+  }
+]

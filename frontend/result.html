@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+   <title>Election Tallies</title>
+   <link rel="stylesheet" href="style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+   <div class="container" style="max-width: 600px;">
+      <h2>Live Election Tallies</h2>
+      <div id="results-container">Synchronizing results...</div>
+
+      <div style="margin-top: 2rem;">
+         <button class="btn btn-secondary" onclick="window.location.href='index.html'">Back to Secure Login</button>
+      </div>
+   </div>
+
+   <script>
+      function fetchResults() {
+         fetch("http://localhost:5000/results")
+            .then(res => res.json())
+            .then(data => {
+               let totalVotes = Object.values(data).reduce((a, b) => a + b, 0);
+               let html = `<table>
+            <thead>
+              <tr>
+                <th>Representative</th>
+                <th>Count</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody>`;
+
+               for (let candidate in data) {
+                  let count = data[candidate];
+                  let percent = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : 0;
+                  html += `<tr>
+              <td>
+                <div style="font-weight: 600; margin-bottom: 4px;">${candidate}</div>
+                <div class="bar-container"><div class="bar" style="width: ${percent}%"></div></div>
+              </td>
+              <td>${count}</td>
+              <td style="color: var(--accent); font-weight: 600;">${percent}%</td>
+            </tr>`;
+               }
+               html += "</tbody></table>";
+               document.getElementById("results-container").innerHTML = html;
+            });
+      }
+
+      fetchResults();
+      setInterval(fetchResults, 5000);
+   </script>
+</body>
+
+</html>

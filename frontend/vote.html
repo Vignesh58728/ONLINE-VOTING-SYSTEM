@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+   <title>Secure Voting</title>
+   <link rel="stylesheet" href="style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+   <div class="container">
+      <h2>Secure Ballot</h2>
+      <p>Choose your representative. Please note that your vote is anonymous and final.</p>
+
+      <div class="vote-grid">
+         <button class="btn" onclick="vote('Candidate A')">Vote for Candidate A</button>
+         <button class="btn btn-secondary" onclick="vote('Candidate B')">Vote for Candidate B</button>
+      </div>
+
+      <p id="msg"></p>
+   </div>
+
+   <script>
+      const aadhaar = localStorage.getItem("aadhaar");
+
+      function vote(candidate) {
+         fetch("http://localhost:5000/cast-vote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ aadhaar, candidate })
+         })
+            .then(res => res.json())
+            .then(data => {
+               const msgEl = document.getElementById("msg");
+               msgEl.innerText = data.message;
+
+               if (data.message === "Vote cast successfully") {
+                  msgEl.className = "success";
+                  setTimeout(() => { window.location.href = "result.html"; }, 1500);
+               } else {
+                  msgEl.className = "error";
+               }
+            });
+      }
+   </script>
+</body>
+
+</html>

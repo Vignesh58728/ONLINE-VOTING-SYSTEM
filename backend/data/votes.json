@@ -1,0 +1,22 @@
+[
+  {
+    "aadhaar": "123412341234",
+    "candidate": "Alice",
+    "time": "2026-01-02T13:17:25.485Z"
+  },
+  {
+    "aadhaar": "999988887777",
+    "candidate": "Candidate A",
+    "time": "2026-01-02T13:32:28.744Z"
+  },
+  {
+    "aadhaar": "111122223333",
+    "candidate": "Candidate A",
+    "time": "2026-01-02T14:06:48.134Z"
+  },
+  {
+    "aadhaar": "222233334444",
+    "candidate": "Candidate A",
+    "time": "2026-01-02T14:21:51.304Z"
+  }
+]

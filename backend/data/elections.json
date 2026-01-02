@@ -1,0 +1,40 @@
+[
+   {
+      "id": 1,
+      "title": "Student Council President",
+      "description": "Vote for the next student council president.",
+      "candidates": [
+         {
+            "id": 101,
+            "name": "Alice Johnson",
+            "party": "Progressive Party",
+            "votes": 0
+         },
+         {
+            "id": 102,
+            "name": "Bob Smith",
+            "party": "Unity Party",
+            "votes": 0
+         }
+      ]
+   },
+   {
+      "id": 2,
+      "title": "Department Representative",
+      "description": "Select your representative for the CS department.",
+      "candidates": [
+         {
+            "id": 201,
+            "name": "Charlie Davis",
+            "party": "Tech Future",
+            "votes": 0
+         },
+         {
+            "id": 202,
+            "name": "Diana Evans",
+            "party": "Innovators",
+            "votes": 0
+         }
+      ]
+   }
+]
